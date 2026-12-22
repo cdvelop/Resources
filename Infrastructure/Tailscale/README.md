@@ -1,0 +1,2 @@
+# que es Tailscale?
+Tailscale es una solución de red privada virtual (VPN) que permite a los usuarios conectar dispositivos de manera segura a través de Internet. Utiliza el protocolo WireGuard para crear conexiones cifradas entre dispositivos, lo que facilita la creación de redes privadas sin necesidad de configurar servidores VPN tradicionales. Tailscale es especialmente útil para equipos distribuidos, ya que permite acceder a recursos internos de manera segura desde cualquier lugar.

@@ -4,6 +4,11 @@
 
 Configuración base del archivo `nftables.conf`. Ver el archivo para el contenido completo.
 
+Para instalar o aplicar los cambios en `/etc/nftables.conf`, ejecutar:
+```bash
+sudo bash config.sh
+```
+
 **Puertos abiertos en `input`:**
 
 | Puerto | Protocolo | Uso |
@@ -17,6 +22,11 @@ Configuración base del archivo `nftables.conf`. Ver el archivo para el contenid
 | 138 | UDP | NetBIOS Datagram Service |
 | 1900 | UDP | DLNA SSDP / UPnP discovery |
 | 8200 | TCP | MiniDLNA |
+| 41641 | UDP | Tailscale (conexiones directas WireGuard) |
+
+**Reglas para Tailscale:**
+- `iifname "tailscale0" accept` en `input` — permite tráfico entrante (ej. RDP `3389`, SSH) únicamente desde la red privada Tailscale
+- `udp dport 41641 accept` en `input` — opcional, permite conexiones directas WireGuard sin pasar por relay DERP
 
 **Reglas `forward` para Docker:**
 - `iifname "docker0"` / `oifname "docker0"` — red por defecto de Docker
